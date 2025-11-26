@@ -2,6 +2,7 @@ from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from events.task import send_email
 
 from events.models import Event, EventRegistration
 from events.serializers import (
