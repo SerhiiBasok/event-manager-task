@@ -6,11 +6,19 @@ from accounts.serializers import UserSerializer
 
 
 class CreateUserView(generics.CreateAPIView):
+    """
+    Create a new user.
+    """
+
     serializer_class = UserSerializer
     permission_classes = [AllowAny]
 
 
 class ManageUserView(generics.RetrieveUpdateAPIView):
+    """
+    Retrieve or update the authenticated user.
+    """
+
     serializer_class = UserSerializer
     authentication_classes = (JWTAuthentication,)
     permission_classes = (IsAuthenticated,)

@@ -1,5 +1,5 @@
 class BaseViewSetMethodMixin:
-    """Mixin for mapping actions with serializers and permissions"""
+    # """Mixin for mapping actions with serializers and permissions"""
 
     def get_serializer_class(self):
         if (

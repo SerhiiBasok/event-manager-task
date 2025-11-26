@@ -17,6 +17,16 @@ from utils.custom_mixin import BaseViewSetMethodMixin
 
 
 class EventViewSet(BaseViewSetMethodMixin, viewsets.ModelViewSet):
+    """
+    Event CRUD operations.
+
+    list: List all events (filterable by date, location, organizer, title).
+    retrieve: Retrieve a single event.
+    create/update/partial_update: Create or update an event (organizer required).
+    destroy: Delete an event (organizer or staff only).
+    register: Register the authenticated user for the event.
+    """
+
     queryset = Event.objects.all()
     filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_fields = ["date", "location", "organizer", "title"]
@@ -70,6 +80,10 @@ class EventViewSet(BaseViewSetMethodMixin, viewsets.ModelViewSet):
 
 
 class EventRegistrationViewSet(viewsets.ReadOnlyModelViewSet):
+    """
+    View for listing events the authenticated user is registered for.
+    """
+
     serializer_class = EventRegistrationSerializer
     permission_classes = [IsAuthenticated]
 
