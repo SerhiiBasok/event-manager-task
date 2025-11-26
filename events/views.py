@@ -1,5 +1,7 @@
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from events.task import send_email
@@ -16,6 +18,8 @@ from utils.custom_mixin import BaseViewSetMethodMixin
 
 class EventViewSet(BaseViewSetMethodMixin, viewsets.ModelViewSet):
     queryset = Event.objects.all()
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filterset_fields = ["date", "location", "organizer", "title"]
 
     action_serializers = {
         "list": EventListSerializer,
