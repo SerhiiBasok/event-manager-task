@@ -23,7 +23,7 @@ services:
 
   celery:
     build: .
-    command: sh -c "celery -A utils worker -l info"
+    command: sh -c "celery -A config worker -l info"
     env_file:
       - .env
     environment:
