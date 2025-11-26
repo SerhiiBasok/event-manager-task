@@ -53,6 +53,13 @@ class EventViewSet(BaseViewSetMethodMixin, viewsets.ModelViewSet):
                 {"detail": "User was registered."}, status=status.HTTP_400_BAD_REQUEST
             )
 
+        send_email.delay(
+            user_email=user.email,
+            username=user.username,
+            event_title=event.title,
+            event_date=event.date.strftime("%Y-%m-%d %H:%M"),
+        )
+
         serializer = self.get_serializer(registration)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
