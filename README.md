@@ -28,8 +28,8 @@ Users can create, view, update, and delete events, as well as register for them.
 1. Clone the repository:
 
 ```bash
-git clone <repository_url>
-cd <folder_name>
+git clone https://github.com/SerhiiBasok/event-manager-task/tree/dev
+cd <event-task>
 ```
 
 2. Create a .env file by copying from .env.example and fill in the variables:
