@@ -15,7 +15,7 @@ class EventListSerializer(serializers.ModelSerializer):
         )
 
 
-class EventCreateSerializer(serializers.ModelSerializer):
+class EventCreateSerializer(EventListSerializer):
     class Meta:
         model = Event
         fields = (
